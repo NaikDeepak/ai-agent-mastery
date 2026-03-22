@@ -55,7 +55,7 @@ def demo_yaml_format():
 # Place this in your agent's directory alongside __init__.py
 
 name: research_assistant
-model: gemini-2.0-flash
+model: gemini-2.5-flash
 description: A helpful research assistant that answers questions.
 
 instruction: |
@@ -106,7 +106,7 @@ async def demo_yaml_to_agent():
     # Define config as YAML string (in practice, load from a file)
     yaml_config = """
 name: tutor_agent
-model: gemini-2.0-flash
+model: gemini-2.5-flash
 description: An AI tutor that explains concepts clearly.
 instruction: |
   You are a patient AI tutor.
@@ -133,7 +133,7 @@ generate_content_config:
     # Create agent from config -- this is what ADK does internally
     agent = LlmAgent(
         name=config["name"],
-        model=os.getenv("GOOGLE_MODEL", config.get("model", "gemini-2.0-flash")),
+        model=os.getenv("GOOGLE_MODEL", config.get("model", "gemini-2.5-flash")),
         instruction=config.get("instruction", ""),
         description=config.get("description", ""),
         generate_content_config=gen_config,
@@ -187,8 +187,8 @@ def demo_yaml_vs_python():
   --------------------------------    --------------------------------
   agent.yaml:                         agent.py:
     name: my_agent                      agent = LlmAgent(
-    model: gemini-2.0-flash                 name="my_agent",
-    instruction: |                          model="gemini-2.0-flash",
+    model: gemini-2.5-flash                 name="my_agent",
+    instruction: |                          model="gemini-2.5-flash",
       You are helpful.                      instruction="You are helpful.",
     tools:                                  tools=[search, calc],
       - search                          )

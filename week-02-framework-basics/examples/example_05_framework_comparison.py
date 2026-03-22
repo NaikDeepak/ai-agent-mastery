@@ -146,7 +146,7 @@ async def run_adk(query: str) -> dict:
     # -- Create agent (one-step configuration) -------------
     agent = LlmAgent(
         name="comparison_agent",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="You have access to calculate and string_reverse tools. "
                     "Use them to answer the user's question. Show the results.",
         tools=[calculate, string_reverse],

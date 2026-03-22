@@ -84,7 +84,7 @@ def demo_gemini():
     print("=" * 50)
 
     gemini = ChatGoogleGenerativeAI(
-        model=os.getenv("GOOGLE_MODEL", "gemini-3-flash-preview"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         temperature=0.7,
     )
 

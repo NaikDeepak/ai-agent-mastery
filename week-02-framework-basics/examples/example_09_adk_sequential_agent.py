@@ -40,7 +40,7 @@ from google.genai import types
 # Three agents run in order: researcher -> analyst -> writer.
 # Each agent picks up where the previous one left off.
 
-model = os.getenv("GOOGLE_MODEL", "gemini-2.0-flash")
+model = os.getenv("GOOGLE_MODEL", "gemini-2.5-flash")
 
 # -- Agent 1: Researcher (gathers raw information) --
 researcher = LlmAgent(
@@ -103,7 +103,7 @@ async def demo_sequential_pipeline():
         app_name="pipeline_app", user_id="user1"
     )
 
-    topic = "The impact of AI on healthcare"
+    topic = "The impact of AI on Finance Market"
     print(f"\nTopic: {topic}\n")
     print("Running pipeline: researcher -> analyst -> writer...\n")
 
@@ -151,7 +151,7 @@ async def demo_sequential_with_tools():
     generator = LlmAgent(
         name="generator",
         model=model,
-        instruction="Write a 2-sentence explanation of what LangGraph is.",
+        instruction="Write a 5-sentence explanation of langchain vs LangGraph.",
     )
 
     # Agent 2: Analyze with tools

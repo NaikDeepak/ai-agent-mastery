@@ -101,7 +101,7 @@ def demo_cost_tracker():
         ("llama-3.3-70b-versatile", 200, 500),   # Groq call (bigger)
         ("gpt-4o-mini", 150, 300),                # OpenAI call
         ("gpt-4o-mini", 800, 1200),               # OpenAI call (bigger)
-        ("gemini-3-flash-preview", 500, 1000),    # Gemini (free tier!)
+        ("gemini-2.5-flash", 500, 1000),    # Gemini (free tier!)
     ]
 
     print("Logging simulated API calls:\n")

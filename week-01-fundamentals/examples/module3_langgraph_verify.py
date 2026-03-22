@@ -11,6 +11,15 @@ from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated
 from langgraph.graph import add_messages
 
+# Import from shared tracing utility
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+from shared.utils.tracing import init_phoenix_tracing
+
+# Initialize Phoenix Tracing
+init_phoenix_tracing()
+
 
 # Define a minimal state
 class TestState(TypedDict):

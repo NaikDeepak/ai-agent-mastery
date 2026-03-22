@@ -55,13 +55,13 @@ def get_gemini_llm(model: str = None, temperature: float = 0.7):
     """Get a configured Gemini LLM instance for ADK/LangChain.
 
     Args:
-        model: Model name (default: from env or gemini-2.0-flash)
+        model: Model name (default: from env or gemini-2.5-flash)
         temperature: Creativity level 0-1 (default: 0.7)
     """
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     return ChatGoogleGenerativeAI(
-        model=model or os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=model or os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         temperature=temperature,
     )
 

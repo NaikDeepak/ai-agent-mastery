@@ -44,7 +44,7 @@ from google.genai import types
 
 simple_agent = LlmAgent(
     name="tutor",                                         # Unique agent name
-    model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),  # Gemini model
+    model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),  # Gemini model
     instruction="You are a helpful AI tutor. Give clear, concise explanations. "
                 "Always end with a follow-up question to check understanding.",
 )
@@ -115,7 +115,7 @@ async def demo_configured_agent():
     # You can configure the agent with additional parameters
     configured_agent = LlmAgent(
         name="creative_writer",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
 
         # 'instruction' is the system prompt — the agent's personality
         instruction="""You are a creative writing assistant.
@@ -176,7 +176,7 @@ async def demo_multi_turn():
     # Create a fresh agent and session service
     memory_agent = LlmAgent(
         name="memory_demo",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="You are a helpful assistant. Remember everything the user "
                     "tells you. Use their name if they share it.",
     )
@@ -235,7 +235,7 @@ async def demo_session_isolation():
 
     iso_agent = LlmAgent(
         name="isolation_demo",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="You are a helpful assistant. If the user told you their "
                     "name, use it. If not, say you don't know their name.",
     )
@@ -287,7 +287,7 @@ async def demo_session_isolation():
 if __name__ == "__main__":
     print("\nADK Agent Basics -- Google's Agent Development Kit")
     print("=" * 60)
-    print(f"Model: {os.getenv('GOOGLE_MODEL', 'gemini-2.0-flash')}\n")
+    print(f"Model: {os.getenv('GOOGLE_MODEL', 'gemini-2.5-flash')}\n")
 
     async def run_all():
         await demo_minimal_agent()

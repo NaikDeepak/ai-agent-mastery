@@ -27,35 +27,74 @@ def fetch_weather(city: str) -> dict:
         city: Name of the city
 
     Returns:
-        Dictionary with keys: city, temperature_c, conditions
+        Dictionary with keys: city, temperature_c, conditions, wind_speed_kmh, humidity
 
     Raises:
         ValueError: If city is empty or API call fails
     """
-    # TODO: Implement this function
-    # 1. Validate the city input (not empty)
-    # 2. Make a GET request to https://wttr.in/{city}?format=j1
-    # 3. Parse the JSON response
-    # 4. Extract temperature and conditions
-    # 5. Handle errors (timeout, invalid city, etc.)
-    pass
+    if not city or not city.strip():
+        raise ValueError("City name cannot be empty")
+
+    try:
+        # Requesting format=j1 for JSON response
+        url = f"https://wttr.in/{city}?format=j1"
+        response = requests.get(url, timeout=10)
+        
+        if response.status_code != 200:
+            raise ValueError(f"Failed to fetch weather for {city}. HTTP Status: {response.status_code}")
+
+        data = response.json()
+        
+        # wttr.in JSON format parsing
+        current_condition = data['current_condition'][0]
+        
+        result = {
+            "city": city,
+            "temperature_c": current_condition['temp_C'],
+            "conditions": current_condition['weatherDesc'][0]['value'],
+            "wind_speed_kmh": current_condition['windspeedKmph'],
+            "humidity": current_condition['humidity']
+        }
+        
+        return result
+
+    except requests.exceptions.RequestException as e:
+        raise ValueError(f"Network error while fetching weather: {e}")
+    except (KeyError, IndexError) as e:
+        raise ValueError(f"Unexpected response format from weather API: {e}")
 
 
 # === Test your implementation ===
 if __name__ == "__main__":
     # Test 1: Valid city
     print("Test 1: London")
-    # result = fetch_weather("London")
-    # print(result)
+    try:
+        result = fetch_weather("London")
+        print(f"Result: {result}")
+    except Exception as e:
+        print(f"Error: {e}")
 
     # Test 2: Another valid city
-    print("Test 2: Tokyo")
-    # result = fetch_weather("Tokyo")
-    # print(result)
+    print("\nTest 2: Tokyo")
+    try:
+        result = fetch_weather("Tokyo")
+        print(f"Result: {result}")
+    except Exception as e:
+        print(f"Error: {e}")
 
     # Test 3: Error handling - empty city
-    print("Test 3: Empty city (should raise ValueError)")
-    # try:
-    #     result = fetch_weather("")
-    # except ValueError as e:
-    #     print(f"Caught error: {e}")
+    print("\nTest 3: Empty city (should raise ValueError)")
+    try:
+        result = fetch_weather("")
+    except ValueError as e:
+        print(f"Caught expected error: {e}")
+
+    # Test 4: Invalid city
+    print("\nTest 4: Non-existent city")
+    try:
+        # wttr.in usually returns weather for nearest location if city not found, 
+        # but very random strings might cause 404 or different behavior.
+        result = fetch_weather("this_city_does_not_exist_123456789")
+        print(f"Result: {result}")
+    except Exception as e:
+        print(f"Error: {e}")

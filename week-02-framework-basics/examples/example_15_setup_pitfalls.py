@@ -246,7 +246,7 @@ def pitfall_6_provider_mismatch():
     print("=" * 60)
     print("""
   ADK ONLY works with Google Gemini models:
-    LlmAgent(model="gemini-2.0-flash")     # Works
+    LlmAgent(model="gemini-2.5-flash")     # Works
     LlmAgent(model="gpt-4o-mini")          # FAILS
     LlmAgent(model="llama-3.3-70b")        # FAILS
 

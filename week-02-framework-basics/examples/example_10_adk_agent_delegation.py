@@ -37,7 +37,7 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 
-model = os.getenv("GOOGLE_MODEL", "gemini-2.0-flash")
+model = os.getenv("GOOGLE_MODEL", "gemini-2.5-flash")
 
 
 # ================================================================

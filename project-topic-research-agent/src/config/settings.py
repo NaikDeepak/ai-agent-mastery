@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     google_api_key: str = ""
-    google_model: str = "gemini-3-flash-preview"
+    google_model = os.getenv("GOOGLE_MODEL", "gemini-2.5-flash")
 
     # Agent Behavior
     max_iterations: int = 10

@@ -21,20 +21,16 @@ load_dotenv()
 # Suppress SQLAlchemy reflection warnings from Phoenix
 warnings.filterwarnings("ignore", message=".*Skipped unsupported reflection.*")
 
-# Fix Windows console encoding for Phoenix emoji output
-if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-
 # ── Step 1: Launch Phoenix and instrument LangChain ──
 
-import phoenix as px
-from openinference.instrumentation.langchain import LangChainInstrumentor
-from phoenix.otel import register
+# Import from shared tracing utility
+import os
+import sys
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+from shared.utils.tracing import init_phoenix_tracing
 
-px.launch_app()
-tracer_provider = register()
-LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
+# Initialize Phoenix Tracing
+init_phoenix_tracing()
 
 print("[OK] Phoenix tracing is active!")
 print("Dashboard: http://localhost:6006\n")

@@ -81,7 +81,7 @@ def get_time(timezone: str) -> str:
 
 weather_agent = LlmAgent(
     name="weather_agent",
-    model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+    model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
     instruction="""You are a helpful weather and time assistant.
     Use the get_weather tool to check weather and get_time
     tool to check the current time in any timezone.""",

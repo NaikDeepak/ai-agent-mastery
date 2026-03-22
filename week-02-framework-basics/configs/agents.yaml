@@ -1,0 +1,96 @@
+# ============================================================
+# agents.yaml — ADK Multi-Agent Pipeline Configuration
+# ============================================================
+# This file defines a multi-agent research pipeline.
+# Load it with: yaml.safe_load(open("configs/agents.yaml"))
+#
+# Environment variable overrides (checked at runtime):
+#   GOOGLE_MODEL      — override the model for all agents
+#   PIPELINE_TOPIC    — override the default input topic
+#   MAX_TOKENS        — override max_output_tokens globally
+# ============================================================
+
+# Global defaults applied to all agents unless overridden
+defaults:
+  model: gemini-2.5-flash
+  temperature: 0.7
+  max_output_tokens: 600
+
+# Pipeline runtime settings — topic is set in code, override with PIPELINE_TOPIC env var
+pipeline:
+  app_name: yaml_pipeline_app
+  user_id: researcher_01
+
+# ============================================================
+# Agent Definitions
+# ============================================================
+agents:
+
+  - name: researcher
+    description: >
+      Scours a topic for key facts, statistics, and recent developments.
+      Produces a structured bullet-point brief.
+    instruction: |
+      You are a senior research analyst. Given a topic, produce a concise research brief.
+
+      Your output MUST follow this exact structure:
+      ## Key Facts
+      - [3-5 bullet points of core facts]
+
+      ## Recent Developments
+      - [2-3 bullet points from the last 2 years]
+
+      ## Open Questions
+      - [2 questions the field is still working on]
+
+      Keep the entire response under 250 words. Be specific and factual.
+    generate_content_config:
+      temperature: 0.3   # Lower = more factual
+      max_output_tokens: 500
+
+  - name: analyst
+    description: >
+      Interprets the research brief, identifies trends and risks,
+      and produces a strategic analysis.
+    instruction: |
+      You are a strategic analyst. You receive a research brief and must produce an analysis.
+
+      Your output MUST follow this exact structure:
+      ## Key Trends
+      - [2-3 trends identified from the research]
+
+      ## Risks & Challenges
+      - [2 major risks or blockers]
+
+      ## Strategic Implications
+      A 2-sentence summary of what this means for businesses or society.
+
+      Be analytical, not descriptive. Do not repeat facts — interpret them.
+      Keep the response under 200 words.
+    generate_content_config:
+      temperature: 0.6
+      max_output_tokens: 400
+
+  - name: writer
+    description: >
+      Transforms research and analysis into a polished executive summary
+      suitable for a non-technical audience.
+    instruction: |
+      You are a senior technical writer. You receive research and analysis outputs.
+      Write a crisp executive summary for a business audience.
+
+      Format:
+      # Executive Summary: [Topic]
+
+      [Opening sentence contextualizing the topic — 1 sentence]
+
+      **What's happening:** [2-3 sentences on current state]
+
+      **Why it matters:** [2 sentences on business/societal impact]
+
+      **Watch for:** [1 sentence on the biggest risk or opportunity]
+
+      Total length: 100-150 words. No bullet points. Flowing prose only.
+    generate_content_config:
+      temperature: 0.8   # Higher = more creative/readable prose
+      max_output_tokens: 300

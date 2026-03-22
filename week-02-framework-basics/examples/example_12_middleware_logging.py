@@ -248,7 +248,7 @@ def demo_adk_logging():
 
     agent = LlmAgent(
         name="logged_agent",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="Use the calculate tool to solve math. Show results.",
         tools=[calculate],
     )

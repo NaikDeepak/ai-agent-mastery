@@ -1,6 +1,5 @@
 # ===== API Keys & Secrets =====
 .env
-!config/.env
 config/.env.example
 *.key
 *.pem
@@ -23,6 +22,7 @@ eggs/
 venv/
 env/
 .venv/
+.env
 
 # ===== Jupyter Notebooks =====
 .ipynb_checkpoints/

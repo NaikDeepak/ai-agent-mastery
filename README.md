@@ -243,9 +243,27 @@ The **Topic Research Agent** evolves across all 9 weeks:
 
 ### Setup Steps
 
-1. Copy `config/.env.example` to `config/.env`
-2. Add your API keys to `config/.env`
-3. **Never commit `.env` files** — they are in `.gitignore`
+1. **Create and Activate Virtual Environment:**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   # On Windows: venv\\Scripts\\activate
+   
+   # Upgrade pip and install dependencies
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+2. **Set Up API Keys:**
+   Copy `config/.env.example` to `config/.env` and add your API keys.
+   *(Never commit `.env` files — they are in `.gitignore`)*
+3. **Configure VS Code Terminal (Recommended):**
+   To ensure VS Code automatically loads your `.env` file when running Python scripts in the terminal, add the following to `.vscode/settings.json`:
+   ```json
+   {
+       "python.terminal.useEnvFile": true,
+       "python.envFile": "${workspaceFolder}/config/.env"
+   }
+   ```
 
 ## Contributing
 

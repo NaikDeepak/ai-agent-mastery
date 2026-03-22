@@ -12,21 +12,12 @@ Run: python week-01-fundamentals/examples/module3_phoenix_setup.py
 import os
 import sys
 
-# Fix Windows console encoding for Phoenix emoji output
-if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+# Import from shared tracing utility
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+from shared.utils.tracing import init_phoenix_tracing
 
-import phoenix as px
-from openinference.instrumentation.langchain import LangChainInstrumentor
-from phoenix.otel import register
-
-# Launch Phoenix (creates a local dashboard)
-px.launch_app()
-
-# Instrument LangChain/LangGraph
-tracer_provider = register()
-LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
+# Launch Phoenix and instrument LangChain
+init_phoenix_tracing()
 
 print("[OK] Phoenix tracing is active!")
 print("Open the Phoenix dashboard at http://localhost:6006 to see traces.")

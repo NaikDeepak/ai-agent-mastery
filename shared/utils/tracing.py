@@ -5,7 +5,46 @@ Helper functions for Phoenix tracing across all weeks.
 """
 
 import time
+import sys
+import os
 from functools import wraps
+
+
+def init_phoenix_tracing():
+    """Initializes Arize Phoenix tracing for LangChain/LangGraph.
+    
+    This function:
+    1. Launches the Phoenix app (connects to existing or starts new).
+    2. Registers the OpenTelemetry tracer provider.
+    3. Instruments LangChain and LangGraph.
+    
+    Returns:
+        The tracer_provider if successful.
+    """
+    try:
+        import phoenix as px
+        from openinference.instrumentation.langchain import LangChainInstrumentor
+        from phoenix.otel import register
+
+        # Fix Windows console encoding for Phoenix emoji output
+        if sys.platform == "win32":
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+        # Launch Phoenix (creates a local dashboard if not already running)
+        px.launch_app()
+
+        # Instrument LangChain/LangGraph
+        tracer_provider = register()
+        LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
+
+        print("[OK] Phoenix tracing is active!")
+        print("Dashboard: http://localhost:6006")
+        return tracer_provider
+    except ImportError as e:
+        print(f"[WARN] Phoenix tracing could not be initialized: {e}")
+        print("Ensure 'arize-phoenix' and 'openinference-instrumentation-langchain' are installed.")
+        return None
 
 
 def trace_agent_run(func):

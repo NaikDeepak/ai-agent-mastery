@@ -26,7 +26,7 @@ from google.genai import types
 # No manual state wiring needed — unlike LangGraph where you define TypedDict.
 memory_agent = LlmAgent(
     name="memory_agent",
-    model=os.getenv("GOOGLE_MODEL", "gemini-3-flash-preview"),
+    model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
     instruction="""You are a helpful agent that remembers everything
     the user tells you. If the user shares their name, remember it.
     Always greet them by name in future turns.""",

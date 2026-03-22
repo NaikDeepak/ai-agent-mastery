@@ -117,7 +117,7 @@ def create_agent() -> LlmAgent:
     """
     return LlmAgent(
         name="reference_agent",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="""You are a helpful assistant with access to tools.
 
         Available tools:
@@ -193,7 +193,7 @@ async def ask(runner: Runner, session_service: InMemorySessionService,
 
 async def main():
     """Run the agent in interactive mode."""
-    model = os.getenv("GOOGLE_MODEL", "gemini-2.0-flash")
+    model = os.getenv("GOOGLE_MODEL", "gemini-2.5-flash")
     print(f"ADK Reference Agent (model: {model})")
     print("=" * 60)
     print("Tools: get_weather, calculate")

@@ -17,7 +17,7 @@ def create_research_agent():
 
     agent = LlmAgent(
         name="topic_researcher",
-        model=os.getenv("GOOGLE_MODEL", "gemini-3-flash-preview"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="""You are an expert research analyst. When given a topic:
 
 1. Provide a comprehensive summary with key facts and current trends

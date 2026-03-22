@@ -84,7 +84,7 @@ def word_count(text: str) -> str:
 
 tool_agent = LlmAgent(
     name="tool_agent",
-    model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+    model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
     instruction="""You are a helpful assistant with access to tools.
     Use the calculate tool for math, string_reverse to reverse text,
     and word_count to count words/characters.
@@ -233,7 +233,7 @@ async def demo_session_persistence():
 if __name__ == "__main__":
     print("\nADK Tool Agent -- Tools Without the Plumbing")
     print("=" * 60)
-    print(f"Model: {os.getenv('GOOGLE_MODEL', 'gemini-2.0-flash')}")
+    print(f"Model: {os.getenv('GOOGLE_MODEL', 'gemini-2.5-flash')}")
     print(f"Tools: calculate, string_reverse, word_count\n")
 
     async def run_all():

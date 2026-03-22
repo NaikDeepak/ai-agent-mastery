@@ -305,7 +305,7 @@ def demo_adk_error_handling():
     # ── Agent with error-aware instruction ─────────────────
     agent = LlmAgent(
         name="resilient_agent",
-        model=os.getenv("GOOGLE_MODEL", "gemini-2.0-flash"),
+        model=os.getenv("GOOGLE_MODEL", "gemini-2.5-flash"),
         instruction="""You are a helpful research assistant.
         Use the safe_lookup tool to find information.
 
@@ -345,7 +345,7 @@ def demo_adk_error_handling():
             print(f"  ADK Error: {type(e).__name__}: {e}")
             print(f"  -> In production, return a fallback response to the user")
 
-    print(f"\nModel: {os.getenv('GOOGLE_MODEL', 'gemini-2.0-flash')}")
+    print(f"\nModel: {os.getenv('GOOGLE_MODEL', 'gemini-2.5-flash')}")
     asyncio.run(run_with_error_handling())
     print()
 
