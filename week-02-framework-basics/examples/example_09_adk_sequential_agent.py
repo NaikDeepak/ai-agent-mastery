@@ -23,10 +23,28 @@ import logging
 import os
 from dotenv import load_dotenv
 
-load_dotenv("config/.env")
+load_dotenv("config/.env", override=True)
 load_dotenv()
 
 logging.getLogger("google_genai.types").setLevel(logging.ERROR)
+
+def setup_phoenix():
+    """Start Phoenix and instrument Google GenAI."""
+    try:
+        import phoenix as px
+        from phoenix.otel import register
+        from openinference.instrumentation.google_genai import GoogleGenAIInstrumentor
+
+        px.launch_app()
+        tracer_provider = register()
+        GoogleGenAIInstrumentor().instrument(tracer_provider=tracer_provider)
+        
+        print("\n[OK] Phoenix tracing is active!")
+        print("Dashboard: http://localhost:6006\n")
+    except ImportError:
+        print("\n[SKIP] Phoenix not installed. Run: pip install arize-phoenix openinference-instrumentation-google-genai")
+
+setup_phoenix()
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.runners import Runner
@@ -151,7 +169,7 @@ async def demo_sequential_with_tools():
     generator = LlmAgent(
         name="generator",
         model=model,
-        instruction="Write a 5-sentence explanation of langchain vs LangGraph.",
+        instruction="Write a 5-sentence explanation of Google ADK vs LangGraph.",
     )
 
     # Agent 2: Analyze with tools
